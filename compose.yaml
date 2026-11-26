@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cloudpilot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-cloudpilot}
+      POSTGRES_USER: ${DB_USER:-cloudpilot}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me-local-only}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - cloudpilot-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-cloudpilot} -d ${DB_NAME:-cloudpilot}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  cloudpilot-postgres:
