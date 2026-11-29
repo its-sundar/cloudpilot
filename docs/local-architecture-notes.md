@@ -21,3 +21,7 @@ catalog price changes later.
 Require staff sign-in for administrative actions and grant each role only the access it needs.
 Keep credentials out of source code. Before production, define database backup and restore
 procedures and verify that they work.
+
+## Keep book images separate from order records
+
+Store file content such as book cover images and reference documents in object storage. Store structured data—books, orders, budgets, and application briefs—in PostgreSQL. When a file belongs to a record, save its object key and description in PostgreSQL. Restrict file access to the application role that needs it.

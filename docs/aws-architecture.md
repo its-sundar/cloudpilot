@@ -46,8 +46,10 @@ flowchart LR
 - Use separate security groups so the load balancer can reach the API and the API can reach the
   database. Do not give the database a public route.
 - Give the ECS task a role for AWS API access. Do not put long-lived AWS keys in the container or
-  source files. Store database credentials in a managed secret and grant the task access only to
-  that secret.
+  source files. Separate the task execution role (used by ECS/Fargate for image pulls, logs, and
+  startup secrets) from the task role (used by application code to read permitted S3 objects and
+  invoke the selected Bedrock model). Keep both roles limited to the actions and resources each
+  needs. Store database credentials in a managed secret.
 - Keep S3 Block Public Access enabled for reference documents. Grant the API task only the bucket
   actions it needs.
 - Keep Bedrock consent explicit. Send only the brief fields needed for a recommendation. Bedrock
