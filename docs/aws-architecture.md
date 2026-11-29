@@ -74,6 +74,20 @@ flowchart LR
   This document contains no price estimate. Use current AWS pricing tools and the expected workload
   before deploying.
 
+## Monitoring and logs
+
+- Use Amazon CloudWatch for application logs, service metrics, dashboards, and alarms.
+- Start with API request counts, error counts, response latency, and a request ID that connects
+  related application log entries.
+- Watch ALB request and target error counts and whether targets are healthy. Watch ECS task health
+  and CPU and memory use. Watch RDS CPU, free storage, and database connections.
+- Create a small set of alarms for sustained API errors, no healthy API targets, and database
+  capacity concerns. Choose thresholds after observing the workload rather than guessing them.
+- Do not write full user briefs, prompts, or model responses to application logs by default. Log
+  request IDs, route, status, duration, and sanitized error details; set retention and access
+  controls for any logs that might contain sensitive content.
+- Review the cost and detail level of optional monitoring features before enabling them.
+
 ## Free learning path
 
 Keep the running demo on the laptop with Docker Compose, FastAPI, PostgreSQL, local notes, and the
@@ -93,3 +107,7 @@ create billable resources. Do not deploy this design as part of the free local e
 - [Bedrock VPC interface endpoints](https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html)
 - [Secrets Manager integration with ECS](https://docs.aws.amazon.com/secretsmanager/latest/userguide/integrating_how-services-use-secrets_ecs-sc.html)
 - [AWS CDK with Python](https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-python.html)
+- [Monitoring Amazon ECS with CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cloudwatch-metrics.html)
+- [Monitoring Amazon RDS metrics with CloudWatch](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/monitoring-cloudwatch.html)
+- [Application Load Balancer CloudWatch metrics](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html)
+- [CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html)
