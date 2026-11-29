@@ -40,6 +40,18 @@ The demo also retrieves up to two matching sections from `docs/local-architectur
 simple word matching and includes their file headings as citations. This illustrates retrieval
 without embeddings, an external knowledge service, or AWS; it is not semantic search.
 
+## Use the local browser interface
+
+With Docker Desktop running and the database started, run database migrations and start the API:
+
+```powershell
+.\.venv\Scripts\python.exe -m alembic -c migrations.ini upgrade head
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+Open `http://127.0.0.1:8000/` in your browser. The page saves a brief and generates the local demo
+recommendation. It uses the local API and PostgreSQL database; it does not call AWS.
+
 To use Amazon Bedrock later, set `RECOMMENDATION_MODE=bedrock` in `.env`, configure AWS access,
 and set `allow_external_processing` to `true` in the recommendation request. Bedrock usage may
 incur charges.

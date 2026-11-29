@@ -5,9 +5,9 @@
 ## Scope and assumptions
 
 CloudPilot accepts an application brief, stores it, optionally retrieves local or curated reference
-material, and returns an architecture recommendation. The repository currently contains an API, a
-PostgreSQL data model, and an offline demonstration provider. A customer-facing web interface,
-authentication, document ingestion, and AWS deployment are not implemented yet.
+material, and returns an architecture recommendation. The repository currently contains a local
+browser interface, an API, a PostgreSQL data model, and an offline demonstration provider.
+Authentication, production document ingestion, and AWS deployment are not implemented yet.
 
 This design assumes a small portfolio workload. Peak concurrent users, availability target, data
 retention, and production security requirements still need to be agreed. Do not treat this sketch as
@@ -17,7 +17,7 @@ a production-ready or cost-validated design.
 
 ```mermaid
 flowchart LR
-    U[API client or future web UI] -->|HTTPS| ALB[Application Load Balancer]
+    U[Browser UI or API client] -->|HTTPS| ALB[Application Load Balancer]
     ALB --> API[CloudPilot API<br/>ECS on Fargate]
     API --> DB[(Amazon RDS for PostgreSQL<br/>private database subnets)]
     API --> S3[(Private Amazon S3 bucket<br/>reference documents)]

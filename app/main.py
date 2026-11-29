@@ -2,9 +2,11 @@
 
 from datetime import UTC, datetime
 import logging
+from pathlib import Path
 from uuid import UUID
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.ai import BotoCoreError, ClientError, generate_recommendation
@@ -24,6 +26,12 @@ app = FastAPI(
     version="0.1.0",
 )
 logger = logging.getLogger(__name__)
+
+
+@app.get("/", include_in_schema=False)
+def home() -> FileResponse:
+    """Serve the local CloudPilot browser interface."""
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 
 @app.get("/health/live", tags=["health"])
